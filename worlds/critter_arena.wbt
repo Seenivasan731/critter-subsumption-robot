@@ -1,0 +1,591 @@
+#VRML_SIM R2023b utf8
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/rocks/protos/Rock.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/traffic/protos/TrafficCone.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/toys/protos/RubberDuck.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/balls/protos/Ball.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/objects/trees/protos/SimpleTree.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2023b/projects/robots/gctronic/e-puck/protos/E-puck.proto"
+
+WorldInfo {
+  info [
+    "Critter: 10-behaviour subsumption robot (Behavioural Robotics, UH)"
+    "Low-priority level: L0 Wander, L1 Food, L2 Water, L3 Sleep, L4 Avoid"
+    "High-priority level: L5 Patrol checkpoints, L6 Curiosity photographer, L7 Nocturnal homing, L8 Dizzy, L9 Flee"
+  ]
+  title "Critter arena"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation -0.3821425625571099 0.38166419370174604 0.8416053143417532 1.7435857648802708
+  position 0.13442876931695236 -3.4155401835933348 3.6778755092511908
+}
+DEF SKY TexturedBackground {
+  texture "mountains"
+}
+DEF SKYLIGHT TexturedBackgroundLight {
+  texture "mountains"
+  castShadows FALSE
+}
+DEF SUN DirectionalLight {
+  direction -0.3 -0.4 -1
+  intensity 1.2
+  castShadows FALSE
+}
+RectangleArena {
+  floorSize 1.5 1.5
+  floorTileSize 1.5 1.5
+  floorAppearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "textures/floor2.jpg"
+      ]
+      filtering 4
+    }
+    roughness 1
+    metalness 0
+  }
+  wallThickness 0.02
+  wallHeight 0.12
+  wallAppearance DEF STONE PBRAppearance {
+    baseColor 0.58 0.55 0.5
+    roughness 0.95
+    metalness 0
+  }
+}
+Rock { translation 0.0 -0.15 0.0 rotation 0 0 1 0.00 name "rock 1" scale 1.0 }
+Solid { translation 0.0 -0.15 0.035 name "rock core 1" boundingObject Cylinder { height 0.07 radius 0.066 } }
+Rock { translation -0.38 -0.25 0.0 rotation 0 0 1 1.30 name "rock 2" scale 1.0 }
+Solid { translation -0.38 -0.25 0.035 name "rock core 2" boundingObject Cylinder { height 0.07 radius 0.066 } }
+Rock { translation 0.15 0.4 0.0 rotation 0 0 1 2.60 name "rock 3" scale 1.0 }
+Solid { translation 0.15 0.4 0.035 name "rock core 3" boundingObject Cylinder { height 0.07 radius 0.066 } }
+Solid {
+  translation -0.7500 0.7500 0.0350
+  rotation 0 0 1 0.7854
+  children [
+    Shape {
+      appearance USE STONE
+      geometry Box { size 0.12 0.12 0.07 }
+    }
+  ]
+  name "corner filler 1"
+  boundingObject Box { size 0.12 0.12 0.07 }
+}
+Solid {
+  translation 0.7500 0.7500 0.0350
+  rotation 0 0 1 0.7854
+  children [
+    Shape {
+      appearance USE STONE
+      geometry Box { size 0.12 0.12 0.07 }
+    }
+  ]
+  name "corner filler 2"
+  boundingObject Box { size 0.12 0.12 0.07 }
+}
+Solid {
+  translation 0.7500 -0.7500 0.0350
+  rotation 0 0 1 0.7854
+  children [
+    Shape {
+      appearance USE STONE
+      geometry Box { size 0.12 0.12 0.07 }
+    }
+  ]
+  name "corner filler 3"
+  boundingObject Box { size 0.12 0.12 0.07 }
+}
+Pose {
+  translation -0.56 -0.56 0.0006
+  children [
+    Shape {
+      appearance DEF STRAW PBRAppearance { baseColor 0.95 0.79 0.3 roughness 1 metalness 0 }
+      geometry Cylinder { height 0.001 radius 0.11 subdivision 24 }
+    }
+    Pose {
+      translation 0 0 0.0006
+      children [
+        Shape {
+          appearance PBRAppearance { baseColor 0.85 0.66 0.15 roughness 1 metalness 0 }
+          geometry Cylinder { height 0.001 radius 0.065 subdivision 24 }
+        }
+      ]
+    }
+  ]
+}
+Solid {
+  translation -0.70 -0.70 0
+  children [
+    Pose { translation 0 0 0.07 children [ Shape { appearance USE STRAW geometry Cylinder { height 0.14 radius 0.025 subdivision 16 } } ] }
+  ]
+  name "nest flag"
+  boundingObject Pose { translation 0 0 0.07 children [ Cylinder { height 0.14 radius 0.025 } ] }
+}
+Solid {
+  translation -0.70 -0.42 0
+  children [
+    Pose { translation 0 0 0.05 children [ Shape { appearance DEF LAMPMETAL PBRAppearance { baseColor 0.15 0.15 0.17 roughness 0.4 metalness 0.6 } geometry Cylinder { height 0.1 radius 0.006 } } ] }
+    Pose { translation 0 0 0.105 children [ Shape { appearance USE LAMPMETAL geometry Cone { bottomRadius 0.022 height 0.018 } } ] }
+    Pose { translation 0 0 0.092 children [
+      Shape { appearance DEF BULB PBRAppearance { baseColor 0.95 0.9 0.75 roughness 0.3 metalness 0 emissiveColor 0 0 0 } geometry Sphere { radius 0.011 } }
+    ] }
+  ]
+  name "night lamp"
+  boundingObject Pose { translation 0 0 0.05 children [ Cylinder { height 0.1 radius 0.01 } ] }
+}
+DEF LAMP PointLight {
+  attenuation 0 0 1
+  color 1 0.82 0.55
+  intensity 0
+  location -0.685 -0.435 0.075
+  castShadows FALSE
+}
+RubberDuck { translation 0.30 0.25 0.02 rotation 0 0 1 2.4 name "purple duck 1" scale 0.65 bodyColor 0.55 0.25 0.9 }
+RubberDuck { translation -0.18 -0.52 0.02 rotation 0 0 1 0.8 name "purple duck 2" scale 0.65 bodyColor 0.55 0.25 0.9 }
+Ball { translation 0.38 -0.08 0.03 name "pink ball" color 0.85 0.2 0.65 radius 0.02 mass 0.02 }
+TrafficCone { translation 0.05 0.67 0.045 name "checkpoint 1" scale 0.16 }
+Solid { translation 0.05 0.67 0.0225 children [ Shape { appearance PBRAppearance { baseColor 0.92 0.92 0.9 roughness 0.8 metalness 0 } geometry Cylinder { height 0.045 radius 0.06 subdivision 16 } } ] name "cone stand 1" boundingObject Cylinder { height 0.045 radius 0.06 } }
+TrafficCone { translation 0.62 0.5 0.045 name "checkpoint 2" scale 0.16 }
+Solid { translation 0.62 0.5 0.0225 children [ Shape { appearance PBRAppearance { baseColor 0.92 0.92 0.9 roughness 0.8 metalness 0 } geometry Cylinder { height 0.045 radius 0.06 subdivision 16 } } ] name "cone stand 2" boundingObject Cylinder { height 0.045 radius 0.06 } }
+TrafficCone { translation 0.67 -0.45 0.045 name "checkpoint 3" scale 0.16 }
+Solid { translation 0.67 -0.45 0.0225 children [ Shape { appearance PBRAppearance { baseColor 0.92 0.92 0.9 roughness 0.8 metalness 0 } geometry Cylinder { height 0.045 radius 0.06 subdivision 16 } } ] name "cone stand 3" boundingObject Cylinder { height 0.045 radius 0.06 } }
+SimpleTree { translation -0.45 0.45 0.045 name "cherry tree" type "cherry tree" height 0.45 radius 0.13 enableBoundingObject FALSE }
+Solid { translation -0.45 0.45 0.0225 children [ Shape { appearance PBRAppearance { baseColor 0.42 0.3 0.2 roughness 1 metalness 0 } geometry Cylinder { height 0.045 radius 0.09 subdivision 18 } } ] name "cherry tree planter" boundingObject Cylinder { height 0.045 radius 0.09 } }
+SimpleTree { translation 0.66 0.06 0.045 name "white pine" type "white pine" height 0.38 radius 0.11 enableBoundingObject FALSE }
+Solid { translation 0.66 0.06 0.0225 children [ Shape { appearance PBRAppearance { baseColor 0.42 0.3 0.2 roughness 1 metalness 0 } geometry Cylinder { height 0.045 radius 0.09 subdivision 18 } } ] name "white pine planter" boundingObject Cylinder { height 0.045 radius 0.09 } }
+Pose {
+  children [
+    Pose {
+      translation -0.4391 0.2209 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.4482 0.2261 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.4481 0.2157 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2625 0.1840 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2715 0.1892 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2714 0.1788 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3246 0.3219 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3337 0.3271 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3336 0.3166 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5827 0.3885 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5917 0.3937 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5916 0.3833 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5938 0.3538 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.6028 0.3590 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.6027 0.3486 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5763 0.1926 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5853 0.1978 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5852 0.1874 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5471 0.2549 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5562 0.2601 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5561 0.2497 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2752 0.5954 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2842 0.6006 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2841 0.5902 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3024 0.3364 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3114 0.3416 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3113 0.3312 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.0868 0.1719 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.0959 0.1771 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.0958 0.1667 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.1504 0.2861 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.1595 0.2913 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.1594 0.2809 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5361 0.2054 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5451 0.2105 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5450 0.2001 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2690 0.3250 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2780 0.3302 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2779 0.3198 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3182 0.1795 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3272 0.1847 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3272 0.1743 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5818 0.2468 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5908 0.2520 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.5908 0.2416 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2466 0.3510 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2556 0.3561 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2555 0.3457 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3693 0.2909 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3783 0.2961 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3782 0.2857 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.1850 0.4785 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.1941 0.4837 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.1940 0.4733 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3304 0.5613 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3394 0.5665 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.3393 0.5561 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2201 0.2853 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2291 0.2905 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2290 0.2801 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.0847 0.2055 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.0937 0.2107 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.0936 0.2003 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2011 0.4193 0.009
+      rotation 0 1 0 0.250
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2102 0.4245 0.009
+      rotation 0 1 0 -0.126
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+    Pose {
+      translation -0.2101 0.4141 0.009
+      rotation 0 1 0 -0.123
+      children [ Shape { appearance PBRAppearance { baseColor 0.16 0.62 0.24 roughness 1 metalness 0 } geometry Cone { bottomRadius 0.004 height 0.018 subdivision 5 } } ]
+    }
+  ]
+}
+DEF CAT Solid {
+  translation 0.45 -0.38 0
+  children [
+    Pose {
+      translation 0 0 0.024
+      children [
+        Shape {
+          appearance DEF CATRED PBRAppearance { baseColor 0.85 0.23 0.19 roughness 0.6 metalness 0 }
+          geometry Cylinder { height 0.046 radius 0.037 subdivision 20 }
+        }
+      ]
+    }
+    Pose {
+      translation 0.012 0.018 0.057
+      children [ Shape { appearance USE CATRED geometry Cone { bottomRadius 0.011 height 0.022 subdivision 8 } } ]
+    }
+    Pose {
+      translation 0.012 -0.018 0.057
+      children [ Shape { appearance USE CATRED geometry Cone { bottomRadius 0.011 height 0.022 subdivision 8 } } ]
+    }
+    Pose {
+      translation 0.034 0.012 0.034
+      children [ Shape { appearance DEF CATEYE PBRAppearance { baseColor 0.95 0.95 0.3 roughness 0.3 metalness 0 } geometry Sphere { radius 0.006 } } ]
+    }
+    Pose {
+      translation 0.034 -0.012 0.034
+      children [ Shape { appearance USE CATEYE geometry Sphere { radius 0.006 } } ]
+    }
+  ]
+  name "cat"
+  boundingObject Pose { translation 0 0 0.024 children [ Cylinder { height 0.046 radius 0.037 } ] }
+}
+DEF CRITTER E-puck {
+  translation 0.20 -0.10 0
+  rotation 0 0 1 3.1416
+  name "critter"
+  controller "critter"
+  supervisor TRUE
+  version "2"
+  turretSlot [
+    Compass {
+      name "compass"
+    }
+    LightSensor {
+      translation 0 0 0.01
+      rotation 0 1 0 -1.5708
+      name "sky_red"
+      lookupTable [ 0 0 0, 100 10000 0 ]
+      colorFilter 1 0 0
+      occlusion FALSE
+    }
+    LightSensor {
+      translation 0 0 0.01
+      rotation 0 1 0 -1.5708
+      name "sky_blue"
+      lookupTable [ 0 0 0, 100 10000 0 ]
+      colorFilter 0 0 1
+      occlusion FALSE
+    }
+    LightSensor {
+      translation 0.02 0.02 0.005
+      rotation 0 0 1 0.6
+      name "light_left"
+      lookupTable [ 0 0 0, 40 1000 0 ]
+      occlusion TRUE
+    }
+    LightSensor {
+      translation 0.02 -0.02 0.005
+      rotation 0 0 1 -0.6
+      name "light_right"
+      lookupTable [ 0 0 0, 40 1000 0 ]
+      occlusion TRUE
+    }
+    Pose {
+      translation 0.026 0.011 -0.004
+      children [
+        Shape { appearance DEF EYEWHITE PBRAppearance { baseColor 1 1 1 roughness 0.3 metalness 0 } geometry Sphere { radius 0.007 } }
+        Pose { translation 0.005 0 0.001 children [ Shape { appearance DEF PUPIL PBRAppearance { baseColor 0.05 0.05 0.05 roughness 0.3 metalness 0 } geometry Sphere { radius 0.0035 } } ] }
+      ]
+    }
+    Pose {
+      translation 0.026 -0.011 -0.004
+      children [
+        Shape { appearance USE EYEWHITE geometry Sphere { radius 0.007 } }
+        Pose { translation 0.005 0 0.001 children [ Shape { appearance USE PUPIL geometry Sphere { radius 0.0035 } } ] }
+      ]
+    }
+  ]
+  groundSensorsSlot [
+    Camera {
+      translation 0.016 0 0.02
+      rotation 0 1 0 1.5708
+      name "floor_cam"
+      fieldOfView 0.5
+      width 8
+      height 8
+      near 0.005
+    }
+  ]
+}
