@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+controllers/critter/photos/
+worlds/.*.wbproj
