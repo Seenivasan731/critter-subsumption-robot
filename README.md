@@ -34,13 +34,15 @@ An autonomous e-puck robot that looks after itself in a simulated world: it find
 Higher layers suppress lower ones. For example, Flee interrupts eating, and Homing interrupts a patrol at nightfall.
 
 ```mermaid
-flowchart LR
+flowchart TB
     S[Sensors<br/>IR, light, cameras] --> L9
     S --> L0
     subgraph HIGH[High-priority level]
+    direction LR
     L9[L9 Flee predator] --- L8[L8 Dizzy] --- L7[L7 Nocturnal homing] --- L6[L6 Curiosity photographer] --- L5[L5 Patrol checkpoints]
     end
     subgraph LOW[Low-priority level]
+    direction LR
     L4[L4 Avoid obstacles] --- L3[L3 Sleep] --- L2[L2 Search water + drink] --- L1[L1 Search food + eat] --- L0[L0 Wander]
     end
     HIGH -- suppresses --> LOW
